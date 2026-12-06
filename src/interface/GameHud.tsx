@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from "react";
+import { useRef, type Dispatch, type SetStateAction } from "react";
 import type { StudioDestination } from "../types/studio";
 import type { DriveInput } from "../vehicle/controls/useDriveInput";
 import type { TimePreset } from "../world/environment/time";
@@ -21,10 +21,11 @@ type Props = {
 
 function TouchButton({ label, field, value, onTouchInput }: { label: string; field: keyof DriveInput; value: number | boolean; onTouchInput: Dispatch<SetStateAction<DriveInput>> }) {
   const update = (pressed: boolean) => onTouchInput((current) => ({ ...current, [field]: pressed ? value : field === "handbrake" ? false : 0 }));
-  return <button type="button" className="v3-touch-button" aria-label={label} onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); update(true); }} onPointerUp={() => update(false)} onPointerCancel={() => update(false)} onLostPointerCapture={() => update(false)}>{label}</button>;
+  return <button type="button" className="v3-touch-button" aria-label={label} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()} onPointerDown={(event) => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); update(true); }} onPointerUp={() => update(false)} onPointerCancel={() => update(false)} onLostPointerCapture={() => update(false)}>{label}</button>;
 }
 
 export function GameHud({ nearDestination, position, hasDriven, onTravel, speed, timePreset, onTimePreset, weather, onWeather, muted, audioUnavailable, onMuted, volume, onVolume, quality, onQuality, onReset, onInteract, onTouchInput, tutorial, onDismissTutorial, onNavigate }: Props) {
+  const mobileNav = useRef<HTMLDetailsElement>(null);
   return <>
     <section className={`v3-intro${hasDriven ? " v3-intro--compact" : ""}`} id="top" aria-label="Introduction">
       <p className="v3-eyebrow">AN INTERACTIVE PORTFOLIO / 2026</p>
@@ -33,7 +34,7 @@ export function GameHud({ nearDestination, position, hasDriven, onTravel, speed,
     </section>
     <MiniMap position={position} location={nearDestination?.name ?? "Coastal Garage"} onTravel={onTravel} />
     <div className="v3-speed" aria-label={`Speed ${speed} kilometres per hour`}><strong>{String(speed).padStart(2,"0")}</strong><span>KM/H</span></div>
-    {nearDestination && <button className="v3-interact" onClick={onInteract}><kbd>E</kbd><span>EXPLORE {nearDestination.name.toUpperCase()}</span></button>}
+    {nearDestination && <button type="button" className={`v3-interact${tutorial ? " v3-interact--tutorial" : ""}`} onClick={onInteract}><kbd>E</kbd><span>EXPLORE {nearDestination.name.toUpperCase()}</span></button>}
     <div className="v3-controls">
       <button type="button" onClick={onReset} title="Reset vehicle (R)">↺ <span>RESET</span></button>
       <details className="v3-settings"><summary>SETTINGS <span aria-hidden="true">⌄</span></summary><div className="v3-settings-panel">
@@ -52,9 +53,9 @@ export function GameHud({ nearDestination, position, hasDriven, onTravel, speed,
       <label className="v3-volume">VOL <input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => onVolume(Number(event.target.value))} aria-label="Audio volume" /></label>
       </div></details>
     </div>
-    {tutorial && <section className="v3-tutorial" aria-label="Driving guide"><button className="v3-tutorial-close" onClick={onDismissTutorial} aria-label="Dismiss driving guide">×</button><span className="v3-eyebrow">WELCOME TO THE COAST</span><h2>Start at the garage.</h2><p>Follow the main road through the coastal world. The car gently follows the route; steer into a destination's short entrance when you want to stop. Quick Access opens every section immediately.</p><div className="v3-key-row"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>SPACE</kbd> Brake</span><span><kbd>E</kbd> Explore</span></div><button className="v3-tutorial-start" onClick={onDismissTutorial}>LET'S DRIVE <span>↗</span></button></section>}
-    <div className="v3-mobile-nav"><QuickAccess onNavigate={onNavigate} /></div>
-    <div className="v3-touch-controls" aria-label="Driving controls">
+    {tutorial && <section className="v3-tutorial" aria-label="Driving guide"><button className="v3-tutorial-close" onClick={onDismissTutorial} aria-label="Dismiss driving guide">×</button><span className="v3-eyebrow">WELCOME TO THE COAST</span><h2>Start at the garage.</h2><p className="v3-tutorial-desktop">Follow the main road through the coastal world. The car gently follows the route; steer into a destination's short entrance when you want to stop. Quick Access opens every section immediately.</p><p className="v3-tutorial-phone">Tap Drive to explore, or open any section from the menu.</p><div className="v3-key-row"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span><span><kbd>SPACE</kbd> Brake</span><span><kbd>E</kbd> Explore</span></div><button className="v3-tutorial-start" onClick={onDismissTutorial}>LET'S DRIVE <span>↗</span></button></section>}
+    <details ref={mobileNav} className="v3-mobile-nav"><summary>Explore sections <span aria-hidden="true">⌄</span></summary><QuickAccess onNavigate={(section) => { mobileNav.current?.removeAttribute("open"); onNavigate(section); }} /></details>
+    <div className={`v3-touch-controls${tutorial ? " v3-touch-controls--tutorial" : ""}`} aria-label="Driving controls">
       <div className="v3-touch-steer"><TouchButton label="◀" field="steer" value={1} onTouchInput={onTouchInput} /><TouchButton label="▶" field="steer" value={-1} onTouchInput={onTouchInput} /></div>
       <div className="v3-touch-pedals"><TouchButton label="BRAKE" field="throttle" value={-1} onTouchInput={onTouchInput} /><TouchButton label="GO" field="throttle" value={1} onTouchInput={onTouchInput} /></div>
     </div>

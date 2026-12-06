@@ -22,7 +22,7 @@ npm run build
 
 ## Controls
 
-W / Up accelerates; S / Down brakes and reverses; A/D or Left/Right steer; Space applies the handbrake; R resets; E explores a nearby destination; Escape closes a panel. On the main route, the car gently assists steering when no steering key is held. Manual steering allows pulling into a destination. Quick Access opens every section without driving. Touch controls and horizontally scrollable Quick Access remain available on narrow screens.
+W / Up accelerates; S / Down brakes and reverses; A/D or Left/Right steer; Space applies the handbrake; R resets; E explores a nearby destination; Escape closes a panel. On the main route, the car gently assists steering when no steering key is held. Manual steering allows pulling into a destination. Quick Access opens every section without driving. On narrow screens, a compact Explore sections menu and touch controls replace the desktop navigation and driving instructions.
 
 Sound starts muted and only begins after the Sound button is pressed. Lighting defaults to the visitor's local time. Time, weather and quality controls are in the compact Settings menu. The map highlights the main route and retains a direct return to the garage.
 

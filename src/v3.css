@@ -40,3 +40,45 @@
   .v3-tutorial{max-height:calc(100dvh - 150px);overflow-y:auto}
 }
 @media(max-width:390px){.v3-intro{top:112px}.v3-minimap{bottom:245px;width:116px}.v3-controls{bottom:88px}.v3-speed{bottom:155px}}
+.v3-tutorial-phone{display:none}
+.v3-app :is(button,summary,kbd,.v3-brand,.v3-intro,.v3-speed,.v3-minimap){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.v3-app :is(button,summary){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.v3-app .v3-touch-button{touch-action:none}
+@media(max-width:1120px){
+  .v3-mobile-nav{right:clamp(16px,3vw,50px);left:auto;width:220px;border:1px solid #e2b87b8a;background:#142735f4;box-shadow:0 12px 30px #07121e75}
+  .v3-mobile-nav summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;color:#f7e8d4;font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:800;letter-spacing:.04em;list-style:none;cursor:pointer}
+  .v3-mobile-nav summary::-webkit-details-marker{display:none}
+  .v3-mobile-nav[open] summary{border-bottom:1px solid #e2b87b66}
+  .v3-mobile-nav .v2-quick-access{display:grid;grid-template-columns:1fr 1fr;width:auto;min-width:0;gap:4px;padding:8px}
+  .v3-mobile-nav .v2-quick-access button{min-height:44px;padding:8px;color:#fff;text-align:left;font-size:.72rem;letter-spacing:0}
+}
+@media(max-width:700px){
+  .v3-app{height:100dvh;min-height:0}
+  .v3-mobile-nav{top:68px;right:12px;width:170px;max-height:calc(100dvh - 80px);overflow-y:auto;overflow-x:visible}
+  .v3-mobile-nav .v2-quick-access{grid-template-columns:1fr 1fr}
+  .v3-intro{top:124px;left:16px;width:min(190px,54vw)}
+  .v3-intro h1{margin:.55rem 0;font-size:clamp(1.6rem,7.2vw,2rem)}
+  .v3-intro>p:last-child{display:none}
+  .v3-intro .v3-eyebrow{font-size:.56rem;line-height:1.4;letter-spacing:.09em}
+  .v3-minimap,.v3-speed{display:none}
+  .v3-controls{top:124px;right:12px;bottom:auto;gap:.25rem;padding:.3rem .45rem}
+  .v3-controls button,.v3-settings summary{min-height:40px}
+  .v3-interact{bottom:calc(88px + env(safe-area-inset-bottom));min-height:44px;font-size:.67rem}
+  .v3-interact--tutorial{display:none}
+  .v3-touch-controls{bottom:calc(10px + env(safe-area-inset-bottom));padding:0 12px}
+  .v3-touch-controls--tutorial{display:none}
+  .v3-touch-button{min-width:62px;min-height:62px;font-size:.78rem}
+  .v3-tutorial{top:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;width:auto;max-height:calc(100dvh - 245px);padding:1rem;overflow-y:auto}
+  .v3-tutorial-desktop,.v3-key-row{display:none}
+  .v3-tutorial-phone{display:block}
+  .v3-tutorial-start{min-height:44px;margin-top:.8rem}
+  .v3-app .v2-panel{width:100%;max-width:none}
+  .v3-app .v2-panel-header{min-height:60px;padding-inline:16px}
+  .v3-app .v2-panel-body{padding:1.25rem 16px calc(2rem + env(safe-area-inset-bottom))}
+  .v3-app .v2-panel-body h2{font-size:clamp(2rem,9vw,2.7rem)}
+}
+@media(max-width:700px) and (max-height:560px){
+  .v3-intro{display:none}
+  .v3-controls{top:120px}
+  .v3-tutorial{max-height:calc(100dvh - 125px)}
+}

@@ -1,0 +1,13 @@
+# Coastal journey layout
+
+The active world is generated from `assets/source/layout/coastal-journey.json`. That file defines the single road centreline, coastline, nine destination footprints, nine short entrances, vehicle spawn and minimap scale. `src/world/layout.ts` uses the same data for driving boundaries; the Blender scripts use it for visible asphalt and building placement. The earlier oval and straight-road prototype assets remain in the repository for recovery but are not loaded in the active world.
+
+The road runs from the approved garage toward eight staggered destinations. Adjacent stops are 11 metres apart along the route and alternate sides. Their entrance interaction radii do not overlap, so the E prompt can identify one destination at a time. Every return point is placed on the clear main road; Return to Garage restores the original garage spawn and driving direction.
+
+All nine entrances stop before the building footprint. Road edge paint and curbs are cut at entrances. The driveway edge follows the road boundary, including intermediate vertices, to avoid disconnected seams or overlapping asphalt. The Blender terrain export contains one continuous asphalt strip and exactly nine short driveways. `python tools/assets/validate_coastal_journey.py` checks these invariants, building separation and exported GLB node names. This validator uses Shapely in the authoring environment; it is not a website dependency.
+
+The four smaller destinations are newly authored in `tools/assets/create_journey_destinations.py`. The university, innovation lab and workshop retain their existing authored buildings and receive new architectural details. The garage and SV-01 are unchanged. Each non-garage stop has a freestanding sign beside its entrance, oriented toward a visitor approaching from the garage. All building source models remain under `assets/source/blender/buildings` and runtime exports under `public/assets/buildings/journey`.
+
+To regenerate the terrain and review views, run `tools/assets/create_coastal_journey.py` in Blender 5.3 background mode with the inputs in its `--help` argument list. Run `tools/assets/create_journey_destinations.py` similarly for building exports and review renders. The exported source files and review images are kept under `assets/source/blender` and `assets/review`.
+
+The initial arrival, destination overview, sunset and night images in `assets/review` are offline Blender renders. They are not a substitute for a browser review. On a phone, verify Quick Access can be scrolled horizontally, touch driving controls work, the E prompt stays within the viewport, panels can close, and the Text view remains accessible.

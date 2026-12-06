@@ -1,0 +1,32 @@
+{
+  "unit": "metre",
+  "spawn": { "x": -31, "z": -0.7, "yaw": -1.5707963267948966 },
+  "roadWidth": 3.5,
+  "drivewayWidth": 2.8,
+  "collisionPadding": 0.35,
+  "roadCentreline": [[-38, -0.7], [-31, -0.7], [-18, -0.5], [-5, -0.3], [8, -0.15], [21, 0], [34, 0.1], [47, 0.1], [60, 0.1], [65, 0.1]],
+  "terrainOutline": [[-44, -8], [-42, -12], [-34, -13], [-25, -11.8], [-17, -12.5], [-6, -11.5], [5, -12.8], [16, -11.5], [27, -12.8], [39, -11.5], [51, -12.7], [63, -11.5], [70, -9], [72, -5], [72, 6], [69, 11], [60, 12.3], [49, 11.4], [38, 12.6], [27, 11.5], [16, 12.5], [5, 11.7], [-6, 12.6], [-17, 11.7], [-27, 12.5], [-37, 12.6], [-43, 9]],
+  "driveways": [
+    { "id": "welcome", "x": -31, "side": 1, "endZ": 2.75 },
+    { "id": "studio", "x": -20, "side": -1, "endZ": -4.2 },
+    { "id": "university", "x": -9, "side": 1, "endZ": 3.9 },
+    { "id": "arcade", "x": 2, "side": -1, "endZ": -4.45 },
+    { "id": "innovation", "x": 13, "side": 1, "endZ": 3.55 },
+    { "id": "cricket", "x": 24, "side": -1, "endZ": -5.4 },
+    { "id": "workshop", "x": 35, "side": 1, "endZ": 4.5 },
+    { "id": "business", "x": 46, "side": -1, "endZ": -4.2 },
+    { "id": "tower", "x": 57, "side": 1, "endZ": 4.45 }
+  ],
+  "destinationGeometry": {
+    "welcome": { "x": -31, "z": 6, "entranceX": -31, "entranceZ": 2.3, "width": 10, "depth": 6 },
+    "studio": { "x": -20, "z": -6.5, "entranceX": -20, "entranceZ": -3.3, "width": 5.3, "depth": 4.0 },
+    "university": { "x": -9, "z": 6.6, "entranceX": -9, "entranceZ": 3.3, "width": 4.5, "depth": 5.0 },
+    "arcade": { "x": 2, "z": -6.5, "entranceX": 2, "entranceZ": -3.3, "width": 4.75, "depth": 3.65 },
+    "innovation": { "x": 13, "z": 6.9, "entranceX": 13, "entranceZ": 3.0, "width": 8.2, "depth": 6.2 },
+    "cricket": { "x": 24, "z": -7.5, "entranceX": 24, "entranceZ": -3.8, "width": 4.4, "depth": 3.0 },
+    "workshop": { "x": 35, "z": 6.5, "entranceX": 35, "entranceZ": 3.3, "width": 4.5, "depth": 3.55 },
+    "business": { "x": 46, "z": -6.4, "entranceX": 46, "entranceZ": -3.3, "width": 4.65, "depth": 3.9 },
+    "tower": { "x": 57, "z": 6.6, "entranceX": 57, "entranceZ": 3.3, "width": 4.2, "depth": 3.8 }
+  },
+  "minimap": { "originX": 80, "originY": 55, "scale": 1.75, "width": 245, "height": 110 }
+}

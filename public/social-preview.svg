@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Suchir.dev Beyond the Screen social preview">
+  <rect width="1200" height="630" fill="#112535"/>
+  <path d="M0 505C210 415 375 538 585 463s393-13 615-128v295H0Z" fill="#2e594f"/>
+  <path d="M0 560C265 486 417 574 627 500s389-22 573-135" fill="none" stroke="#d5b38d" stroke-width="76"/>
+  <path d="M0 560C265 486 417 574 627 500s389-22 573-135" fill="none" stroke="#263943" stroke-width="58"/>
+  <path d="M0 560C265 486 417 574 627 500s389-22 573-135" fill="none" stroke="#f1d4aa" stroke-width="3" stroke-dasharray="18 20"/>
+  <circle cx="996" cy="158" r="64" fill="#e5b474" opacity=".9"/>
+  <rect x="60" y="58" width="78" height="78" fill="none" stroke="#f0bb7b" stroke-width="3"/>
+  <text x="75" y="112" font-family="Arial,sans-serif" font-size="50" font-weight="700" fill="#f6efe5">S.</text>
+  <text x="60" y="245" font-family="Arial,sans-serif" font-size="45" font-weight="700" letter-spacing="5" fill="#f2bd7d">SUCHIR.DEV</text>
+  <text x="60" y="335" font-family="Arial,sans-serif" font-size="76" font-weight="700" fill="#f5f1e9">BEYOND THE</text>
+  <text x="60" y="420" font-family="Arial,sans-serif" font-size="76" font-weight="700" fill="#f5f1e9">SCREEN</text>
+  <text x="65" y="470" font-family="Arial,sans-serif" font-size="22" letter-spacing="2" fill="#d7e4e1">SOFTWARE  ·  DATA  ·  INTERACTIVE IDEAS</text>
+</svg>

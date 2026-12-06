@@ -1,0 +1,41 @@
+{
+  "unit": "metre",
+  "spawn": { "x": -31, "z": -0.7, "yaw": -1.5707963267948966 },
+  "terrainOutline": [[-42, -11], [-35, -12], [-24, -10], [-19, -6], [-17, 5], [-25, 11], [-37, 11], [-43, 5]],
+  "mainTerrainOutline": [[-23, -8], [-20, -14], [-12, -17], [-4, -16], [3, -19], [11, -17], [20, -13], [24, -7], [23, 0], [25, 8], [18, 15], [7, 19], [-3, 17], [-13, 18], [-22, 12], [-19, 6]],
+  "terrainRises": [
+    { "name": "Northwest_Forest_Rise", "x": -15, "z": 13, "radiusX": 5, "radiusZ": 3.2, "height": 1.25 },
+    { "name": "Southeast_Ridge", "x": 13, "z": -14, "radiusX": 5.3, "radiusZ": 2.6, "height": 1.04 },
+    { "name": "Eastern_Overlook_Rise", "x": 21, "z": 9, "radiusX": 2.6, "radiusZ": 3, "height": 0.72 }
+  ],
+  "roadCentreline": [[-33, -0.7], [-31, -0.7], [-27, -0.5], [-23, 0.6], [-19, 1.5], [-16, 1.1], [-12.65, 0]],
+  "roadSegments": {
+    "centralSpine": [[-12.65, 0], [-8, 1.2], [-3, 0.2], [2, 1.3], [8, 1.1], [13.5, 0]],
+    "southCoast": [[-8, 1.2], [-10, -2], [-10, -6], [-5, -9.2], [2, -9.4], [8, -8.2], [12.5, -7], [16, -9], [19, -10.5]],
+    "northForest": [[-3, 0.2], [-7, 3], [-9, 6], [-5.5, 8.2], [4, 9.1], [9.4, 7.6], [13.5, 4.3]],
+    "campusLink": [[4, 9.1], [4.2, 9.8]],
+    "studioLink": [[-5.5, 8.2], [-5.3, 9.4]],
+    "workshopLink": [[-5, -9.2], [-5.2, -9.2]],
+    "cricketLink": [[3, -9.2], [3.7, -9.4]],
+    "arcadeLink": [[9.4, 7.6], [12, 5.8]],
+    "businessLink": [[13.5, 4.3], [14.4, 4.1]],
+    "innovationLink": [[13.5, 0], [16.8, 1.9]],
+    "towerLink": [[-10, -2], [-14.2, -3.8]]
+  },
+  "roadWidth": 3.5,
+  "collisionPadding": 0.65,
+  "minimap": { "originX": 134, "originY": 55, "scale": 2.85, "width": 210, "height": 110 },
+  "destinationGeometry": {
+    "welcome": { "x": -31, "z": 6, "entranceX": -31, "entranceZ": 2.25, "width": 10, "depth": 6 },
+    "innovation": { "x": 17.5, "z": -3.2, "entranceX": 16.8, "entranceZ": 1.9, "width": 7.2, "depth": 5.2 },
+    "workshop": { "x": -5.2, "z": -12.5, "entranceX": -5.2, "entranceZ": -9.2, "width": 4, "depth": 3 },
+    "university": { "x": 4.2, "z": 12.6, "entranceX": 4.2, "entranceZ": 9.8, "width": 3.8, "depth": 2.8 },
+    "arcade": { "x": 13.6, "z": 8.4, "entranceX": 12, "entranceZ": 5.8, "width": 3, "depth": 2.8 },
+    "business": { "x": 18.1, "z": 5.1, "entranceX": 14.4, "entranceZ": 4.1, "width": 3, "depth": 2.8 },
+    "studio": { "x": -5.3, "z": 12.5, "entranceX": -5.3, "entranceZ": 9.4, "width": 3.4, "depth": 2.8 },
+    "cricket": { "x": 3.7, "z": -12.4, "entranceX": 3.7, "entranceZ": -9.4, "width": 3.8, "depth": 2.6 },
+    "tower": { "x": -18.1, "z": -5.4, "entranceX": -14.2, "entranceZ": -3.8, "width": 2.6, "depth": 2.6 }
+  },
+  "legacyCoast": { "radiusX": 22.1, "radiusZ": 15.1 },
+  "legacyRoad": { "radiusX": 12.65, "radiusZ": 7.65 }
+}

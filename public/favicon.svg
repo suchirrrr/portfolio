@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Suchir.dev">
+  <rect width="64" height="64" rx="12" fill="#142936"/>
+  <rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="#efb879" stroke-width="2"/>
+  <path d="M40 20c-3-3-8-5-14-3-5 2-8 6-7 11 1 5 5 7 12 8 5 1 7 2 7 5 0 4-4 6-9 6-5 0-9-2-12-5" fill="none" stroke="#f4eee4" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="45" cy="46" r="4" fill="#efb879"/>
+</svg>
